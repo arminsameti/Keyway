@@ -65,6 +65,13 @@ struct KeywayApp: App {
         }
         .windowResizability(.contentSize)
 
+        Window("About Keyway", id: "about") {
+            AboutView()
+                .environment(model)
+                .onAppear(perform: Activation.bringForward)
+        }
+        .windowResizability(.contentSize)
+
         MenuBarExtra {
             MenuBarView()
                 .environment(model)
@@ -89,6 +96,9 @@ struct AppCommands: Commands {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
+        CommandGroup(replacing: .appInfo) {
+            Button("About Keyway") { openWindow(id: "about"); Activation.bringForward() }
+        }
         CommandGroup(replacing: .newItem) {
             Button("Add Servers…") { openWindow(id: "main"); model.openImport() }
                 .keyboardShortcut("n")
