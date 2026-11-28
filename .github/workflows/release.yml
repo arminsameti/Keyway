@@ -12,10 +12,6 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-go@v5
         with: { go-version: 'stable' }
-      - name: Stamp the version
-        run: |
-          v="${GITHUB_REF_NAME#v}"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $v" -c "Set :CFBundleVersion $v" native/Info.plist
       - run: make app VERSION="$GITHUB_REF_NAME"
       - name: Package
         run: |

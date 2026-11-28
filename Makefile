@@ -3,6 +3,8 @@ LDFLAGS := -s -w -X main.version=$(VERSION)
 BIN     := bin/keywayd
 # Separate path: go build refuses to overwrite a lipo'd fat binary.
 UNIBIN  := bin/keywayd-universal
+# The x.y.z in VERSION, shown by the app bundle (v0.8.0-2-gabc123 -> 0.8.0).
+BUNDLE_VERSION := $(shell echo '$(VERSION)' | sed -nE 's/^v?([0-9]+\.[0-9]+\.[0-9]+).*/\1/p')
 
 .PHONY: build vet lint smoke e2e e2e-tor run app dmg universal snapshots clean
 build:
@@ -52,6 +54,8 @@ app: universal
 	cp $(UNIBIN) $(APP)/Contents/MacOS/keywayd
 	cp bin/keyway-tun-helper-universal $(APP)/Contents/MacOS/keyway-tun-helper
 	cp native/Info.plist $(APP)/Contents/Info.plist
+	$(if $(BUNDLE_VERSION),plutil -replace CFBundleShortVersionString -string $(BUNDLE_VERSION) $(APP)/Contents/Info.plist)
+	$(if $(BUNDLE_VERSION),plutil -replace CFBundleVersion -string $(BUNDLE_VERSION) $(APP)/Contents/Info.plist)
 	cp assets/icon.icns $(APP)/Contents/Resources/AppIcon.icns
 	cp assets/logo.png $(APP)/Contents/Resources/Logo.png
 	codesign --force --sign - $(APP)/Contents/MacOS/keywayd
