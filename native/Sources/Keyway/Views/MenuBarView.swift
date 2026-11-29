@@ -95,6 +95,7 @@ struct MenuBarView: View {
             .buttonStyle(MenuButtonStyle())
             .simultaneousGesture(TapGesture().onEnded { Activation.bringForward() })
             .keyboardShortcut(",")
+            command("About Keyway", "") { openWindow(id: "about"); Activation.bringForward() }
             command("Quit Keyway", "⌘Q") { NSApp.terminate(nil) }.keyboardShortcut("q")
         }
         .padding(6)

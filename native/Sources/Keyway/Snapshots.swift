@@ -40,7 +40,7 @@ enum Snapshots {
             let grp = AppModel(); grp.loadSample(connected: true); grp.sidebar = .groups
             render(MainView().environment(grp), "main-groups-\(suffix)", CGSize(width: 1240, height: 780), appearance, dir)
             render(GroupEditor(target: .edit(grp.groups[2])).environment(grp), "group-editor-\(suffix)", CGSize(width: 520, height: 560), appearance, dir)
-            render(MenuBarView().environment(connected), "menubar-\(suffix)", CGSize(width: 352, height: 600), appearance, dir)
+            render(MenuBarView().environment(connected), "menubar-\(suffix)", CGSize(width: 352, height: 660), appearance, dir)
             render(ImportSheet(initialText: links, samplePreview: sampleImport).environment(connected), "import-\(suffix)",
                    CGSize(width: 580, height: 660), appearance, dir)
             render(NewServerView(target: .new, initialProtocol: "tuic").environment(connected), "newserver-\(suffix)",
@@ -61,6 +61,7 @@ enum Snapshots {
             dnsSettings.dns = ["https://1.1.1.1/dns-query", "tls://9.9.9.9"]
             dnsModel.save(dnsSettings) // no backend in a snapshot: this only sets the sample
             render(SettingsView(tab: "dns").environment(dnsModel), "settings-dns-\(suffix)", CGSize(width: 760, height: 640), appearance, dir)
+            render(AboutView().environment(connected), "about-\(suffix)", CGSize(width: 380, height: 440), appearance, dir)
             render(OnboardingView().environment(onboarding), "onboarding-\(suffix)", CGSize(width: 720, height: 640), appearance, dir)
         }
     }
